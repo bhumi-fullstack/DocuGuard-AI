@@ -1,4 +1,4 @@
-# AI Document Comparison Assistant
+# DocuGuard AI – Intelligent Document Comparison & Security Analyzer
 
 ### AI-Powered Document Analysis, Evidence Verification & Comparison
 
