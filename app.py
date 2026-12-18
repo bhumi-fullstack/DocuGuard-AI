@@ -1,4 +1,4 @@
-"""Streamlit UI for the AI Document Comparison Assistant."""
+"""Streamlit UI for theDocuGuard AI – Intelligent Document Comparison & Security Analyzer."""
 from __future__ import annotations
 
 import json
