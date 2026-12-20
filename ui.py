@@ -22,6 +22,10 @@ STATUS_TINTS = {"same": "rgba(52,211,153,.30)", "different": "rgba(251,191,36,.3
 METRIC_COLORS = ["#FBBF24", "#22D3EE", "#34D399", "#A78BFA"]
 
 CSS = """
+/* Hide Streamlit viewer badge */
+.viewerBadge_container__1QSob {
+    display: none !important;
+}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @property --n{syntax:'<integer>';inherits:false;initial-value:0}
 @property --p{syntax:'<number>';inherits:false;initial-value:0}
