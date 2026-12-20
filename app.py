@@ -16,6 +16,12 @@ from security_analyzer import security_assessment
 
 load_dotenv()
 
+if not os.getenv("GEMINI_API_KEY"):
+    try:
+        os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        pass
+
 st.set_page_config(page_title="AI Document Comparison Assistant", page_icon="📄",
                    layout="wide", initial_sidebar_state="expanded")
 ui.inject_css()
@@ -130,8 +136,20 @@ if compare_clicked:
             ss.docs = (doc_a, doc_b)
         except ComparisonError as exc:
             loader.empty()
+            ss.docs = (doc_a, doc_b)
             st.error(str(exc))
-            st.caption("Click **Compare Documents** to retry.")
+            st.warning("AI comparison is unavailable. Non-AI security analysis is still available.")
+
+            for label, doc in (("Document A", doc_a), ("Document B", doc_b)):
+                assessment = security_assessment(doc.text)
+                st.markdown(f"**{label}: {assessment['level']} risk**")
+                st.caption(f"Rule-based score: {assessment['score']}/100")
+                if assessment["findings"]:
+                    st.write(assessment["findings"])
+                else:
+                    st.info("No supported sensitive-data patterns detected.")
+
+            st.caption("Click Compare Documents to retry the AI comparison.")
         else:
             loader.empty()
             st.toast("Comparison complete", icon="✅")
